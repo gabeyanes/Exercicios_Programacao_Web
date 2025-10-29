@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>ATIVIDADE 1 DA A2</title>
+
+</head>
+
+
+<body>
+
+
+    <style>
+        body {
+
+            font-family: Arial, sans-serif;
+
+            margin: 20px;
+
+            background: #f5f5f5;
+
+        }
+
+
+        h2 {
+
+            color: #333;
+
+        }
+
+
+        section {
+
+            background: white;
+
+            padding: 15px;
+
+            margin-bottom: 20px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+        }
+
+
+        input,
+
+        button {
+
+            margin: 5px 0;
+
+            padding: 8px;
+
+            border-radius: 5px;
+
+            border: 1px solid #ccc;
+
+            width: 100%;
+
+        }
+
+
+        button {
+
+            background-color: #4CAF50;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        button:hover {
+
+            background-color: #45a049;
+
+        }
+
+
+        p {
+
+            font-weight: bold;
+
+            margin: 5px 0;
+
+        }
+    </style>
+
+
+    <h1>ATIVIDADE 1 DA A2</h1>
+
+
+    <!-- 1) Uma empresa irá dar 25% de aumento para todos os funcionários, você deverá desenvolver um
+
+  programa que leia o salário atual do funcionário. Após a leitura, calcule e mostre na própria página
+
+  o salário atual em uma linha e em outra linha o salário com o aumento de 25% -->
+
+    <section>
+
+        <h2>1° Aumento de 25%</h2>
+
+        <label>Salário atual:</label>
+
+        <input type="number" id="salarioAtual" placeholder="Digite o salário">
+
+        <button onclick="calcularAumento()">Calcular</button>
+
+        <p id="resultado1"></p>
+
+        <p id="resultado1a"></p>
+
+    </section>
+
+
+    <!-- 2) Crie um script que calcule e mostre na própria página a média aritmética de 4 números reais
+
+  digitados pelo usuário -->
+
+    <section>
+
+        <h2>2° Média aritmética de 4 números</h2>
+
+        <input type="number" id="n1" placeholder="Digite o 1º número">
+
+        <input type="number" id="n2" placeholder="Digite o 2º número">
+
+        <input type="number" id="n3" placeholder="Digite o 3º número">
+
+        <input type="number" id="n4" placeholder="Digite o 4º número">
+
+        <button onclick="calcularMedia()">Calcular Média</button>
+
+        <p id="resultado2"></p>
+
+    </section>
+
+
+    <!-- 3)Obtenha o valor para a variável HT (horas trabalhadas no mês); -->
+
+    <section>
+
+        <h2>3° Cálculo do Salário Bruto e Novo Salário</h2>
+
+        <input type="number" id="ht" placeholder="Horas trabalhadas no mês">
+
+        <input type="number" id="vh" placeholder="Valor por hora">
+
+        <input type="number" id="pa" placeholder="Percentual de aumento">
+
+        <button onclick="calcularSalario()">Calcular</button>
+
+        <p id="resultado3"></p>
+
+        <p id="resultado3a"></p>
+
+    </section>
+
+
+
+    <!-- 4) Faça um mé todo que receba como parâmetros o Km inicial, Km final, quantidade de litros
+
+  gastos e preço do litro. Calcule e mostre:
+
+  - Distância percorrida;
+
+  - Consumo médio;
+
+  - Valor gasto; -->
+
+    <section>
+
+        <h2>4° Cálculo de Consumo de Combustível</h2>
+
+        <input type="number" id="kmInicial" placeholder="Km inicial">
+
+        <input type="number" id="kmFinal" placeholder="Km final">
+
+        <input type="number" id="litros" placeholder="Litros gastos">
+
+        <input type="number" id="precoLitro" placeholder="Preço por litro">
+
+        <button onclick="calcularConsumo()">Calcular</button>
+
+        <p id="resultado4"></p>
+
+        <p id="resultado4a"></p>
+
+        <p id="resultado4b"></p>
+
+    </section>
+
+
+    <script>
+
+        function calcularAumento() {
+
+            const salario = parseFloat(document.getElementById('salarioAtual').value);
+
+            if (isNaN(salario)) return alert("Digite um valor válido!");
+
+            const novoSalario = salario * 1.25;
+
+            document.getElementById('resultado1').innerText = "Salário atual: R$ " + salario.toFixed(2);
+
+            document.getElementById('resultado1a').innerText = "Salário com aumento: R$ " + novoSalario.toFixed(2);
+
+        }
+
+
+        function calcularMedia() {
+
+            const n1 = parseFloat(document.getElementById('n1').value);
+
+            const n2 = parseFloat(document.getElementById('n2').value);
+
+            const n3 = parseFloat(document.getElementById('n3').value);
+
+            const n4 = parseFloat(document.getElementById('n4').value);
+
+            if ([n1, n2, n3, n4].some(isNaN)) return alert("Preencha todos os números!");
+
+            const media = (n1 + n2 + n3 + n4) / 4;
+
+            document.getElementById('resultado2').innerText = "Média: " + media.toFixed(2);
+
+        }
+
+
+        function calcularSalario() {
+
+            const ht = parseFloat(document.getElementById('ht').value);
+
+            const vh = parseFloat(document.getElementById('vh').value);
+
+            const pa = parseFloat(document.getElementById('pa').value);
+
+            if ([ht, vh, pa].some(isNaN)) return alert("Preencha todos os campos!");
+
+            const sb = ht * vh;
+
+            const ns = sb + (sb * pa / 100);
+
+            document.getElementById('resultado3').innerText = "Salário Bruto: R$ " + sb.toFixed(2);
+
+            document.getElementById('resultado3a').innerText = "Novo Salário: R$ " + ns.toFixed(2);
+
+        }
+
+
+        function calcularConsumo() {
+
+            const kmInicial = parseFloat(document.getElementById('kmInicial').value);
+
+            const kmFinal = parseFloat(document.getElementById('kmFinal').value);
+
+            const litros = parseFloat(document.getElementById('litros').value);
+
+            const precoLitro = parseFloat(document.getElementById('precoLitro').value);
+
+            if ([kmInicial, kmFinal, litros, precoLitro].some(isNaN)) return alert("Preencha todos os campos!");
+
+            const distancia = kmFinal - kmInicial;
+
+            const consumoMedio = distancia / litros;
+
+            const valorGasto = litros * precoLitro;
+
+            document.getElementById('resultado4').innerText = "Distância percorrida: " + distancia.toFixed(2) + " km";
+
+            document.getElementById('resultado4a').innerText = "Consumo médio: " + consumoMedio.toFixed(2) + " km/L";
+
+            document.getElementById('resultado4b').innerText = "Valor gasto: R$ " + valorGasto.toFixed(2);
+
+        }
+
+    </script>
+
+
+</body>
+
+
+</html>
